@@ -1,0 +1,362 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{array,booktabs,tabularx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{1155CC}
+\hypersetup{
+  pdftitle={Handling Crosswalks in Panel Data: A District Split Example},
+  pdfauthor={Ariel Toar Willem Massie}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\renewcommand{\arraystretch}{1.15}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\emergencystretch=2em
+
+% Variable names in the dataset
+\newcommand{\var}[1]{\texttt{#1}}
+% Highlighted table row
+\newcommand{\hl}{\rowcolor{accent!10}}
+% Compact bullet list inside table cells
+\newlist{cellitems}{itemize}{1}
+\setlist[cellitems]{label=\textbullet,leftmargin=1em,nosep,itemsep=3pt,
+  before=\vspace{-0.6\baselineskip},after=\vspace{0.1\baselineskip}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{Handling Crosswalks in Panel Data:\\ A District Split Example}}
+\author{Ariel Toar Willem Massie\thanks{This guide is licensed under
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}}
+\date{26 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+I wrote this note because I had a hard time finding a guide on how to handle
+crosswalks, the tables that link administrative units whose boundaries change
+over time. I gathered what is here from discussions with several people, and I
+hope it gives others facing the same problem a useful starting point.
+
+The note uses a small example of a district split to walk through four ways of
+handling the data, then compares their advantages and disadvantages. The same
+options apply to other cases where the units in a panel change over time.
+
+\section{The problem}
+
+Suppose we want to collect electrification rates for Indonesian districts
+(\textit{kabupaten/kota}) in 2010 and 2020. Between those two years, district A1
+was split into A1, A2, and A3, a process known in Indonesia as
+\textit{pemekaran}. District B1 did not change.
+
+\begin{table}[H]
+  \centering
+  \caption{Districts before and after the split}
+  \label{tab:split}
+  \begin{tabular}{cc}
+    \toprule
+    \textbf{2010} & \textbf{2020} \\
+    \midrule
+    A1 & A1 \\
+       & A2 \\
+       & A3 \\
+    \addlinespace
+    B1 & B1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A1 has the same name in both years, but it covers a different area. There are at
+least four ways to handle this in a study. All numbers in this note are made up
+for illustration. The electrification rate is
+\[
+  \var{elec\_rate} =
+  \frac{\var{hh\_elec}}{\var{hh\_elec} + \var{hh\_noelec}},
+\]
+where \var{hh\_elec} is the number of households with electricity and
+\var{hh\_noelec} is the number without.
+
+\section{Four options}
+
+\subsection{Option 1: Leave the data as they are}
+\label{sec:option1}
+
+We use the data unchanged. A2 and A3 first appear in 2020.
+
+\begin{table}[H]
+  \centering
+  \caption{Data under Option 1}
+  \label{tab:option1}
+  \begin{tabular}{lcrrr}
+    \toprule
+    \var{district} & \var{year} & \var{elec\_rate} & \var{hh\_elec} & \var{hh\_noelec} \\
+    \midrule
+    A1 & 2010 & 0.667 & 160 & 80 \\
+    A1 & 2020 & 0.833 &  80 & 16 \\
+    A2 & 2020 & 0.600 &  72 & 48 \\
+    A3 & 2020 & 0.750 &  75 & 25 \\
+    \addlinespace
+    B1 & 2010 & 0.889 &  72 &  9 \\
+    B1 & 2020 & 0.910 &  91 &  9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Option 2: Keep only districts that appear in every year}
+\label{sec:option2}
+
+We drop any district that is missing in at least one year, so A2 and A3 leave
+the sample. In long format, the data look like this.
+
+\begin{table}[H]
+  \centering
+  \caption{Data under Option 2}
+  \label{tab:option2}
+  \begin{tabular}{lcrrr}
+    \toprule
+    \var{district} & \var{year} & \var{elec\_rate} & \var{hh\_elec} & \var{hh\_noelec} \\
+    \midrule
+    A1 & 2010 & 0.667 & 160 & 80 \\
+    A1 & 2020 & 0.833 &  80 & 16 \\
+    \addlinespace
+    B1 & 2010 & 0.889 &  72 &  9 \\
+    B1 & 2020 & 0.910 &  91 &  9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Option 3: Trace districts back to their 2010 boundaries}
+\label{sec:option3}
+
+We assign each 2020 district to the 2010 district it came from, then recalculate
+the electrification rate. This requires a crosswalk that maps the 2020
+districts to the 2010 districts.
+
+\begin{table}[H]
+  \centering
+  \caption{Crosswalk from 2020 districts to 2010 districts}
+  \label{tab:crosswalk}
+  \begin{tabular}{cc}
+    \toprule
+    \var{district\_2020} & \var{district\_2010} \\
+    \midrule
+    A1 & A1 \\
+    A2 & A1 \\
+    A3 & A1 \\
+    \addlinespace
+    B1 & B1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A2 and A3 become part of A1 again. We add up the households in all three
+districts and compute the 2020 rate for A1:
+\begin{align*}
+  \text{A1}_{2020}
+  &= \frac{\text{households with electricity in A1, A2, and A3}}
+          {\text{all households in A1, A2, and A3}} \\[4pt]
+  &= \frac{80 + 72 + 75}{(80 + 72 + 75) + (16 + 48 + 25)}
+   = \frac{227}{316} \approx 0.718.
+\end{align*}
+
+This gives 227 households with electricity and $316 - 227 = 89$ without.
+
+\begin{table}[H]
+  \centering
+  \caption{Data under Option 3 (combined row shaded)}
+  \label{tab:option3}
+  \begin{tabular}{lcrrr}
+    \toprule
+    \var{district} & \var{year} & \var{elec\_rate} & \var{hh\_elec} & \var{hh\_noelec} \\
+    \midrule
+    A1 & 2010 & 0.667 & 160 & 80 \\
+    \hl A1 & 2020 & 0.718 & 227 & 89 \\
+    \addlinespace
+    B1 & 2010 & 0.889 &  72 &  9 \\
+    B1 & 2020 & 0.910 &  91 &  9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Under Options 1 and 2, electrification in A1 appears to rise from 0.667 to
+0.833. Once both years cover the same area, it rises only to 0.718.
+
+\subsection{Option 4: Leave the data as they are and add a dummy}
+\label{sec:option4}
+
+The data are the same as in Option 1, with an extra dummy variable,
+\var{post\_split}, included as a control. It switches from 0 to 1 once a
+district has been split.
+
+\begin{table}[H]
+  \centering
+  \caption{Data under Option 4 (row with \var{post\_split} = 1 shaded)}
+  \label{tab:option4}
+  \begin{tabular}{lcrrrc}
+    \toprule
+    \var{district} & \var{year} & \var{elec\_rate} & \var{hh\_elec} & \var{hh\_noelec} & \var{post\_split} \\
+    \midrule
+    A1 & 2010 & 0.667 & 160 & 80 & 0 \\
+    \hl A1 & 2020 & 0.833 &  80 & 16 & 1 \\
+    A2 & 2020 & 0.600 &  72 & 48 & 0 \\
+    A3 & 2020 & 0.750 &  75 & 25 & 0 \\
+    \addlinespace
+    B1 & 2010 & 0.889 &  72 &  9 & 0 \\
+    B1 & 2020 & 0.910 &  91 &  9 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Note that \var{post\_split} = 1 marks the \textbf{original district that was
+split, not the new districts created by the split}. A1 therefore gets 0 in 2010
+and 1 in 2020, while A2 and A3 get 0. The timing matters: a dummy equal to 1 for
+A1 in both years would not capture the change caused by the split, and district
+fixed effects would absorb it entirely.
+
+\section{Comparing the options}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Advantages and disadvantages of each option}
+  \label{tab:comparison}
+  \begin{tabularx}{\textwidth}{L{2.9cm}L{4.2cm}Y}
+    \toprule
+    \textbf{Option} & \textbf{Advantages} & \textbf{Disadvantages} \\
+    \midrule
+    1. Leave as is &
+    \begin{cellitems}
+      \item Practical
+    \end{cellitems} &
+    \begin{cellitems}
+      \item Districts that were split show large artificial changes. A1 falls
+        from 240 households in 2010 to 96 in 2020.
+      \item The effect is large for variables measured as totals, such as
+        gross regional domestic product (GRDP). It may be smaller for
+        proportions, such as the electrification rate.
+      \item The panel is unbalanced
+    \end{cellitems} \\
+    \midrule
+    2. Keep only districts present in every year &
+    \begin{cellitems}
+      \item Practical
+      \item The panel is balanced
+    \end{cellitems} &
+    \begin{cellitems}
+      \item Fewer units
+      \item Split districts still show the artificial changes described under
+        Option 1
+    \end{cellitems} \\
+    \midrule
+    3. Trace back to 2010 boundaries &
+    \begin{cellitems}
+      \item The panel is balanced
+      \item Reflects actual conditions, because the same area is compared over
+        time
+    \end{cellitems} &
+    \begin{cellitems}
+      \item Less practical: district names must be traced back and the data
+        cleaned again
+      \item Fewer units, limited to those in the first year. In this example
+        only two remain, as in 2010.
+    \end{cellitems} \\
+    \midrule
+    4. Leave as is and add a dummy &
+    \begin{cellitems}
+      \item Practical
+      \item Only requires identifying which districts were split and when, then
+        creating the dummy, with no further cleaning
+    \end{cellitems} &
+    \begin{cellitems}
+      \item Can address the problem in Option 1 econometrically, since the
+        dummy absorbs the average change after a split, but the data still do not reflect actual
+        conditions
+      \item Assumes every split has the same effect. If A1 is split into three,
+        its GRDP is divided by roughly three. If another district, C1, is split
+        into five, its GRDP is divided by roughly five. This approach treats
+        the two effects as equal.
+    \end{cellitems} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Resources for Indonesia}
+
+\subsection{Crosswalks}
+
+Traviss Cassidy (University of Alabama) shares an excellent set of Indonesian
+crosswalks at \url{https://traviss-cassidy.com/code.html}. They link villages
+across waves of the village census (PODES) from 1993 to 2025 and come with Stata
+do-files. The Dropbox folder linked on that page, under ``Merging Earlier PODES
+Waves'', also contains district-level crosswalks, including a concordance with
+the area codes used in the World Bank's INDO-DAPOER database
+(Section~\ref{sec:otherdata}). If you use these files, please cite the papers
+listed on the page.
+
+\subsection{Area codes}
+
+Statistics Indonesia (BPS) and the Ministry of Home Affairs (Kemendagri) use
+different area codes, so merging data from the two sources requires a bridge
+between them. BPS provides a search tool for this, by period, at
+\url{https://sig.bps.go.id/kode-relasi}.
+
+I have compiled the 2024 BPS area codes from this site into CSV files, from
+provinces down to villages. They are in the \texttt{data} folder of the
+repository for this note, \url{https://github.com/toarmassie/crosswalk-guide}. The files include Kemendagri codes for
+provinces only; for lower levels, please use the BPS site.
+
+\subsection{District-level GRDP}
+
+Both datasets below already use constant district boundaries, as in Option 3.
+
+\begin{itemize}[itemsep=0.6em]
+  \item \textbf{Subnational GDP for Indonesia, 1996--2025.} Nominal, real, and
+    per-capita GRDP, harmonized to 2000 district boundaries (2024--2025 are
+    provisional). The unharmonized data and the crosswalks are included.
+    Available at \url{https://purr.purdue.edu/publications/5221/1}.
+
+    Johan, N.; Hillberry, R. H. (2026). Subnational GDP for Indonesia: A
+    District-Level Panel, 1996--2025. Purdue University Research Repository.
+    \href{https://doi.org/10.4231/FWEQ-VE94}{doi:10.4231/FWEQ-VE94}
+
+  \item \textbf{Indonesian District GDP, 1993--2013.} Nominal and real GRDP, in
+    total and excluding oil and gas, aggregated to 1993 district borders.
+    Available at \url{https://traviss-cassidy.com/data.html}. Users are asked to
+    cite:
+
+    Brehm, Margaret E., Paul A. Brehm, Alecia Cassidy, and Traviss Cassidy.
+    2026. ``Resource Booms, Revenue Sharing, and Growth.'' \textit{Journal of
+    Development Economics}, 182: 103811.
+\end{itemize}
+
+\subsection{Other district-level data}
+\label{sec:otherdata}
+
+\begin{itemize}[itemsep=0.6em]
+  \item \textbf{BEST (Business Economic Sustainability Tracker), LPEM FEB UI.}
+    Indicators for Indonesian regions, including data processed with a crosswalk
+    to account for changes in province and district boundaries. Available at
+    \url{http://best.lpem.org/?id=93}.
+
+  \item \textbf{INDO-DAPOER (Indonesia Database for Policy and Economic
+    Research), World Bank.} Economic, fiscal, social, demographic, and
+    infrastructure indicators for provinces and districts. The data end in 2020,
+    and the database no longer appears to be updated. Available at
+    \url{https://databank.worldbank.org/source/indonesia-database-for-policy-and-economic-research}.
+\end{itemize}
+
+\end{document}
