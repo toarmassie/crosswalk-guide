@@ -129,7 +129,7 @@ Cassidy (2025) uses a version of this approach.
 | **3. Trace back to 2010 boundaries** | • The panel is balanced<br>• Reflects actual conditions, because the same area is compared over time | • Less practical: district names must be traced back and the data cleaned again<br>• Fewer units, limited to those in the first year. In this example only two remain, as in 2010. |
 | **4. Leave as is and add a dummy** | • Practical<br>• Only requires identifying which districts were split and when, then creating the dummy, with no further cleaning | • Can address the problem in Option 1 econometrically, since the dummy absorbs the average change after a split, but the data still do not reflect actual conditions<br>• Assumes every split has the same effect. If A1 is split into three, its GRDP is divided by roughly three. If another district, C1, is split into five, its GRDP is divided by roughly five. This approach treats the two effects as equal. |
 
-The choice also depends on what you are studying. Option 3 fits questions about a fixed area, because the boundaries stay the same. Option 4 fits questions about district governments, because each government remains its own unit. Cassidy (2025) keeps current districts for this reason.
+**Rule for choosing.** Cassidy (2025) discusses the choice between Options 3 and 4, which depends on the unit of analysis. That paper studies district governments, so it keeps current districts and controls for splits (Option 4) instead of aggregating to earlier borders (Option 3). By the same logic, Option 3 fits questions about a fixed area, because the boundaries stay the same.
 
 ## 5. Resources for Indonesia
 
