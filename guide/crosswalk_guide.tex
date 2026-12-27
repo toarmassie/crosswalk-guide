@@ -145,6 +145,8 @@ We use the data unchanged. A2 and A3 first appear in 2020.
   \end{tabular}
 \end{table}
 
+\textbf{Papers that use this approach:} Sjahrir et al.\ (2014), as a baseline model.
+
 \subsection{Option 2: Keep only districts that appear in every year}
 \label{sec:option2}
 
@@ -167,6 +169,13 @@ the sample. In long format, the data look like this.
     \bottomrule
   \end{tabular}
 \end{table}
+
+A stricter version of this option drops A1 as well, leaving only districts that
+never split (here, B1). This removes the artificial change in A1, but the sample is
+smaller and the remaining districts may differ from those that split.
+
+\textbf{Papers that use this approach:} Martinez-Bravo et al.\ (2017), using the
+stricter version.
 
 \subsection{Option 3: Trace districts back to their 2010 boundaries}
 \label{sec:option3}
@@ -296,7 +305,7 @@ dummies for parent and child districts.
     \begin{cellitems}
       \item Fewer units
       \item Split districts still show the artificial changes described under
-        Option 1
+        Option 1, unless they are dropped too
     \end{cellitems} \\
     \midrule
     3. Trace back to 2010 boundaries &
@@ -421,10 +430,20 @@ Both datasets below already use constant district boundaries, as in Option 3.
     (BEST)} [Data set]. Retrieved December 26, 2026, from
     \url{http://best.lpem.org/?id=93}
 
+  \item Martinez-Bravo, M., Mukherjee, P., \& Stegmann, A. (2017). The non-democratic
+    roots of elite capture: Evidence from Soeharto mayors in Indonesia.
+    \textit{Econometrica}, \textit{85}(6), 1991--2010.
+    \url{https://doi.org/10.3982/ECTA14125}
+
   \item Pasaribu, D. H. (2020). \textit{Natural resource prices and welfare:
     Evidence from Indonesia's coal and palm oil boom} (Working Papers in Trade and
     Development No. 2020/16). Arndt-Corden Department of Economics, Australian
     National University. \url{https://ideas.repec.org/p/pas/papers/2020-16.html}
+
+  \item Sjahrir, B. S., Kis-Katos, K., \& Schulze, G. G. (2014). Administrative
+    overspending in Indonesian districts: The role of local politics. \textit{World
+    Development}, \textit{59}, 166--183.
+    \url{https://doi.org/10.1016/j.worlddev.2014.01.008}
 
   \item World Bank. (n.d.). \textit{Indonesia Database for Policy and Economic
     Research (INDO-DAPOER)} [Data set]. Retrieved December 26, 2026, from

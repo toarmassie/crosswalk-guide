@@ -52,6 +52,8 @@ We use the data unchanged. A2 and A3 first appear in 2020.
 | B1 | 2010 | 0.889 | 72 | 9 |
 | B1 | 2020 | 0.910 | 91 | 9 |
 
+**Papers that use this approach:** Sjahrir et al. (2014), as a baseline model.
+
 ### Option 2: Keep only districts that appear in every year
 
 We drop any district that is missing in at least one year, so A2 and A3 leave the sample. In long format, the data look like this.
@@ -64,6 +66,10 @@ We drop any district that is missing in at least one year, so A2 and A3 leave th
 | A1 | 2020 | 0.833 | 80 | 16 |
 | B1 | 2010 | 0.889 | 72 | 9 |
 | B1 | 2020 | 0.910 | 91 | 9 |
+
+A stricter version of this option drops A1 as well, leaving only districts that never split (here, B1). This removes the artificial change in A1, but the sample is smaller and the remaining districts may differ from those that split.
+
+**Papers that use this approach:** Martinez-Bravo et al. (2017), using the stricter version.
 
 ### Option 3: Trace districts back to their 2010 boundaries
 
@@ -127,7 +133,7 @@ If districts split in different years and the effects differ, a single dummy wit
 | Option | Advantages | Disadvantages |
 |:---|:---|:---|
 | **1. Leave as is** | • Practical | • Districts that were split show large artificial changes. A1 falls from 240 households in 2010 to 96 in 2020.<br>• The effect is large for variables measured as totals, such as gross regional domestic product (GRDP). It may be smaller for proportions, such as the electrification rate.<br>• The panel is unbalanced |
-| **2. Keep only districts present in every year** | • Practical<br>• The panel is balanced | • Fewer units<br>• Split districts still show the artificial changes described under Option 1 |
+| **2. Keep only districts present in every year** | • Practical<br>• The panel is balanced | • Fewer units<br>• Split districts still show the artificial changes described under Option 1, unless they are dropped too |
 | **3. Trace back to 2010 boundaries** | • The panel is balanced<br>• Reflects actual conditions, because the same area is compared over time | • Less practical: district names must be traced back and the data cleaned again<br>• Fewer units, limited to those in the first year. In this example only two remain, as in 2010. |
 | **4. Leave as is and add a dummy** | • Practical<br>• Only requires identifying which districts were split and when, then creating the dummy, with no further cleaning | • Can address the problem in Option 1 econometrically, since the dummy absorbs the average change after a split, but the data still do not reflect actual conditions<br>• Assumes every split has the same effect. If A1 is split into three, its GRDP is divided by roughly three. If another district, C1, is split into five, its GRDP is divided by roughly five. This approach treats the two effects as equal. |
 
@@ -171,7 +177,11 @@ Johan, N., & Hillberry, R. H. (2026). *Subnational GDP for Indonesia: A district
 
 LPEM FEB UI. (n.d.). *Business Economic Sustainability Tracker (BEST)* [Data set]. Retrieved December 26, 2026, from http://best.lpem.org/?id=93
 
+Martinez-Bravo, M., Mukherjee, P., & Stegmann, A. (2017). The non-democratic roots of elite capture: Evidence from Soeharto mayors in Indonesia. *Econometrica*, *85*(6), 1991–2010. https://doi.org/10.3982/ECTA14125
+
 Pasaribu, D. H. (2020). *Natural resource prices and welfare: Evidence from Indonesia's coal and palm oil boom* (Working Papers in Trade and Development No. 2020/16). Arndt-Corden Department of Economics, Australian National University. https://ideas.repec.org/p/pas/papers/2020-16.html
+
+Sjahrir, B. S., Kis-Katos, K., & Schulze, G. G. (2014). Administrative overspending in Indonesian districts: The role of local politics. *World Development*, *59*, 166–183. https://doi.org/10.1016/j.worlddev.2014.01.008
 
 World Bank. (n.d.). *Indonesia Database for Policy and Economic Research (INDO-DAPOER)* [Data set]. Retrieved December 26, 2026, from https://databank.worldbank.org/source/indonesia-database-for-policy-and-economic-research
 
