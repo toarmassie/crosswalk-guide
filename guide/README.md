@@ -14,7 +14,7 @@ Ariel Toar Willem Massie, 26 December 2026
 
 ## 1. Introduction
 
-I wrote this note because I had a hard time finding a guide on how to handle crosswalks, the tables that link administrative units whose boundaries change over time. I gathered what is here from discussions with several people, and I hope it gives others facing the same problem a useful starting point.
+Crosswalks are tables that link administrative units whose boundaries change over time. Finding one was easy: I knew early on about the Indonesian crosswalks shared by Traviss Cassidy (see [Crosswalks](#crosswalks)). The hard part was finding a guide on what to do with a crosswalk and how to handle it in a study, so I wrote this note. I gathered what is here from discussions with several people, and I hope it gives others facing the same problem a useful starting point.
 
 The note uses a small example of a district split to walk through four ways of handling the data, then compares their advantages and disadvantages. The same options apply to other cases where the units in a panel change over time.
 
