@@ -97,7 +97,7 @@ This gives 227 households with electricity and 316 − 227 = 89 without.
 
 Under Options 1 and 2, electrification in A1 appears to rise from 0.667 to 0.833. Once both years cover the same area, it rises only to 0.718.
 
-Papers that use this approach include Brehm et al. (2026) and Pasaribu (2020).
+**Papers that use this approach:** Brehm et al. (2026) and Pasaribu (2020).
 
 ### Option 4: Leave the data as they are and add a dummy
 
@@ -116,7 +116,7 @@ The data are the same as in Option 1, with an extra dummy variable, `post_split`
 
 Note that `post_split` = 1 marks the **original district that was split, not the new districts created by the split**. A1 therefore gets 0 in 2010 and 1 in 2020, while A2 and A3 get 0. The timing matters: a dummy equal to 1 for A1 in both years would not capture the change caused by the split, and district fixed effects would absorb it entirely.
 
-Cassidy (2025) uses a version of this approach.
+**Papers that use this approach:** Cassidy (2025), with separate dummies for parent and child districts.
 
 ## 4. Comparing the options
 
