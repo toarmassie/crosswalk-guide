@@ -97,7 +97,7 @@ This gives 227 households with electricity and 316 − 227 = 89 without.
 
 Under Options 1 and 2, electrification in A1 appears to rise from 0.667 to 0.833. Once both years cover the same area, it rises only to 0.718.
 
-Pasaribu (2020) is one example of this approach. The study covers Indonesian districts from 2007 to 2013 and merges those that split after 2007 back into their 2007 boundaries (p. 17). Poverty rates are recalculated in the same way as above: the number of poor people in the split districts is added up and divided by their total population (p. 37).
+Papers that use this approach include Brehm et al. (2026) and Pasaribu (2020).
 
 ### Option 4: Leave the data as they are and add a dummy
 
@@ -116,6 +116,8 @@ The data are the same as in Option 1, with an extra dummy variable, `post_split`
 
 Note that `post_split` = 1 marks the **original district that was split, not the new districts created by the split**. A1 therefore gets 0 in 2010 and 1 in 2020, while A2 and A3 get 0. The timing matters: a dummy equal to 1 for A1 in both years would not capture the change caused by the split, and district fixed effects would absorb it entirely.
 
+Cassidy (2025) uses a version of this approach.
+
 ## 4. Comparing the options
 
 **Table 6: Advantages and disadvantages of each option**
@@ -126,6 +128,8 @@ Note that `post_split` = 1 marks the **original district that was split, not the
 | **2. Keep only districts present in every year** | • Practical<br>• The panel is balanced | • Fewer units<br>• Split districts still show the artificial changes described under Option 1 |
 | **3. Trace back to 2010 boundaries** | • The panel is balanced<br>• Reflects actual conditions, because the same area is compared over time | • Less practical: district names must be traced back and the data cleaned again<br>• Fewer units, limited to those in the first year. In this example only two remain, as in 2010. |
 | **4. Leave as is and add a dummy** | • Practical<br>• Only requires identifying which districts were split and when, then creating the dummy, with no further cleaning | • Can address the problem in Option 1 econometrically, since the dummy absorbs the average change after a split, but the data still do not reflect actual conditions<br>• Assumes every split has the same effect. If A1 is split into three, its GRDP is divided by roughly three. If another district, C1, is split into five, its GRDP is divided by roughly five. This approach treats the two effects as equal. |
+
+The choice also depends on what you are studying. Option 3 fits questions about a fixed area, because the boundaries stay the same. Option 4 fits questions about district governments, because each government remains its own unit. Cassidy (2025) keeps current districts for this reason.
 
 ## 5. Resources for Indonesia
 
