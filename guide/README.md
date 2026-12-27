@@ -2,7 +2,7 @@
 
 Ariel Toar Willem Massie, 26 December 2026
 
-*This is the web version of the guide. It is also available as a [PDF](crosswalk_explanation_toar.pdf) and in [LaTeX](crosswalk_explanation_toar.tex).*
+*This is the web version of the guide. It is also available as a [PDF](crosswalk_guide.pdf) and in [LaTeX](crosswalk_guide.tex).*
 
 **Contents**
 
