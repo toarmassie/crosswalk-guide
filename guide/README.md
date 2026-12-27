@@ -67,7 +67,7 @@ We drop any district that is missing in at least one year, so A2 and A3 leave th
 | B1 | 2010 | 0.889 | 72 | 9 |
 | B1 | 2020 | 0.910 | 91 | 9 |
 
-A stricter version of this option drops A1 as well, leaving only districts that never split (here, B1). This removes the artificial change in A1, but the sample is smaller and the remaining districts may differ from those that split.
+A stricter version of this option drops A1 as well, leaving only districts that never split (here, B1). This is useful when the split itself could confound the results, for example by changing local political dynamics (Martinez-Bravo et al., 2017). It also removes the artificial change in A1, but the sample is smaller and the remaining districts may differ from those that split.
 
 **Papers that use this approach:** Martinez-Bravo et al. (2017), using the stricter version.
 
@@ -124,7 +124,7 @@ Note that `post_split` = 1 marks the **original district that was split, not the
 
 If districts split in different years and the effects differ, a single dummy with fixed effects can give misleading estimates (Cassidy & Velayudhan, 2026).
 
-**Papers that use this approach:** Cassidy (2025), with current and lagged dummies for parent and child districts.
+**Papers that use this approach:** Cassidy (2025), with current and lagged dummies for parent and child districts, and Sjahrir et al. (2014), with dummies for the years before and after a split.
 
 ## 4. Comparing the options
 
