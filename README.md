@@ -2,7 +2,7 @@
 
 A short guide to handling administrative units that change over time in panel data, using an Indonesian district split (*pemekaran*) as the example. It comes with the 2024 BPS area codes in CSV format.
 
-I wrote this guide because I had a hard time finding resources on what to do with a crosswalk and how to handle it in a study. Finding the crosswalk itself was easy. The content comes from discussions with several people, and I hope it is a useful starting point for others facing the same problem.
+I wrote this guide because I had a hard time finding resources on how to handle a crosswalk. Finding the crosswalk itself was straightforward, but I did not understand what to do with it or what the options were. The content comes from discussions with several people, and I hope it is a useful starting point for others facing the same problem.
 
 **Read the guide:** [Online](guide/README.md) | [PDF](guide/crosswalk_explanation_toar.pdf) | [LaTeX source](guide/crosswalk_explanation_toar.tex)
 
