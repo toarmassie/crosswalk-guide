@@ -11,6 +11,7 @@ Ariel Toar Willem Massie, 26 December 2026
 3. [Four options](#3-four-options)
 4. [Comparing the options](#4-comparing-the-options)
 5. [Resources for Indonesia](#5-resources-for-indonesia)
+6. [References](#references)
 
 ## 1. Introduction
 
@@ -96,6 +97,8 @@ This gives 227 households with electricity and 316 − 227 = 89 without.
 
 Under Options 1 and 2, electrification in A1 appears to rise from 0.667 to 0.833. Once both years cover the same area, it rises only to 0.718.
 
+Pasaribu (2020) is one example of this approach. The study covers Indonesian districts from 2007 to 2013 and merges those that split after 2007 back into their 2007 boundaries (p. 17). Poverty rates are recalculated in the same way as above: the number of poor people in the split districts is added up and divided by their total population (p. 37).
+
 ### Option 4: Leave the data as they are and add a dummy
 
 The data are the same as in Option 1, with an extra dummy variable, `post_split`, included as a control. It switches from 0 to 1 once a district has been split.
@@ -128,11 +131,11 @@ Note that `post_split` = 1 marks the **original district that was split, not the
 
 ### Crosswalks
 
-Traviss Cassidy (University of Alabama) shares an excellent set of [Indonesian crosswalks](https://traviss-cassidy.com/code.html). They link villages across waves of the village census (PODES) from 1993 to 2025 and come with Stata do-files. The Dropbox folder linked on that page, under "Merging Earlier PODES Waves", also contains district-level crosswalks, including a concordance with the area codes used in the World Bank's INDO-DAPOER database (see [Other district-level data](#other-district-level-data)). If you use these files, please cite the papers listed on the page.
+Traviss Cassidy (University of Alabama) shares an excellent set of [Indonesian crosswalks](https://traviss-cassidy.com/code.html). They link villages across waves of the village census (PODES) from 1993 to 2025 and come with Stata do-files. The Dropbox folder linked on that page, under "Merging Earlier PODES Waves", also contains district-level crosswalks, including a concordance with the area codes used in the World Bank's INDO-DAPOER database (see [Other district-level data](#other-district-level-data)). Users are asked to cite Cassidy et al. (2026) for the main PODES files (2005–2025) and Cassidy (2025) for the Dropbox folder.
 
 ### Area codes
 
-Statistics Indonesia (BPS) and the Ministry of Home Affairs (Kemendagri) use different area codes, so merging data from the two sources requires a bridge between them. BPS provides a [search tool](https://sig.bps.go.id/kode-relasi) for this, by period.
+Statistics Indonesia (BPS) and the Ministry of Home Affairs (Kemendagri) use different area codes, so merging data from the two sources requires a bridge between them. BPS provides a [search tool](https://sig.bps.go.id/kode-relasi) for this, by period (Badan Pusat Statistik [BPS], n.d.).
 
 I have compiled the 2024 BPS area codes from this site into CSV files, from provinces down to villages. They are in the [`data`](../data/) folder. The files include Kemendagri codes for provinces only; for lower levels, please use the BPS site.
 
@@ -140,18 +143,31 @@ I have compiled the 2024 BPS area codes from this site into CSV files, from prov
 
 Both datasets below already use constant district boundaries, as in Option 3.
 
-- **[Subnational GDP for Indonesia, 1996–2025](https://purr.purdue.edu/publications/5221/1).** Nominal, real, and per-capita GRDP, harmonized to 2000 district boundaries (2024–2025 are provisional). The unharmonized data and the crosswalks are included.
-
-  Johan, N.; Hillberry, R. H. (2026). Subnational GDP for Indonesia: A District-Level Panel, 1996–2025. Purdue University Research Repository. [doi:10.4231/FWEQ-VE94](https://doi.org/10.4231/FWEQ-VE94)
-
-- **[Indonesian District GDP, 1993–2013](https://traviss-cassidy.com/data.html).** Nominal and real GRDP, in total and excluding oil and gas, aggregated to 1993 district borders. Users are asked to cite:
-
-  Brehm, Margaret E., Paul A. Brehm, Alecia Cassidy, and Traviss Cassidy. 2026. "Resource Booms, Revenue Sharing, and Growth." *Journal of Development Economics*, 182: 103811.
+- **[Subnational GDP for Indonesia, 1996–2025](https://purr.purdue.edu/publications/5221/1)** (Johan & Hillberry, 2026). Nominal, real, and per-capita GRDP, harmonized to 2000 district boundaries (2024–2025 are provisional). The unharmonized data and the crosswalks are included.
+- **[Indonesian District GDP, 1993–2013](https://traviss-cassidy.com/data.html)** (Brehm et al., 2026). Nominal and real GRDP, in total and excluding oil and gas, aggregated to 1993 district borders.
 
 ### Other district-level data
 
-- **[BEST (Business Economic Sustainability Tracker)](http://best.lpem.org/?id=93), LPEM FEB UI.** Indicators for Indonesian regions, including data processed with a crosswalk to account for changes in province and district boundaries.
-- **[INDO-DAPOER (Indonesia Database for Policy and Economic Research)](https://databank.worldbank.org/source/indonesia-database-for-policy-and-economic-research), World Bank.** Economic, fiscal, social, demographic, and infrastructure indicators for provinces and districts. The data end in 2020, and the database no longer appears to be updated.
+- **[Business Economic Sustainability Tracker (BEST)](http://best.lpem.org/?id=93)** (LPEM FEB UI, n.d.). Indicators for Indonesian regions, including data processed with a crosswalk to account for changes in province and district boundaries.
+- **[Indonesia Database for Policy and Economic Research (INDO-DAPOER)](https://databank.worldbank.org/source/indonesia-database-for-policy-and-economic-research)** (World Bank, n.d.). Economic, fiscal, social, demographic, and infrastructure indicators for provinces and districts. The data end in 2020, and the database no longer appears to be updated.
+
+## References
+
+Badan Pusat Statistik. (n.d.). *Kode relasi* [Code relations]. WebGIS BPS. Retrieved December 26, 2026, from https://sig.bps.go.id/kode-relasi
+
+Brehm, M. E., Brehm, P. A., Cassidy, A., & Cassidy, T. (2026). Resource booms, revenue sharing, and growth. *Journal of Development Economics*, *182*, Article 103811. https://doi.org/10.1016/j.jdeveco.2026.103811
+
+Cassidy, T. (2025). Revenue persistence and public service delivery. *The Economic Journal*, *135*(670), 2017–2053. https://doi.org/10.1093/ej/ueaf022
+
+Cassidy, T., Merdikawati, N., & Velayudhan, T. (2026). *Decentralization and development: Evidence from Indonesia's Village Law* [Working paper].
+
+Johan, N., & Hillberry, R. H. (2026). *Subnational GDP for Indonesia: A district-level panel, 1996–2025* (Version 1.0) [Data set]. Purdue University Research Repository. https://doi.org/10.4231/FWEQ-VE94
+
+LPEM FEB UI. (n.d.). *Business Economic Sustainability Tracker (BEST)* [Data set]. Retrieved December 26, 2026, from http://best.lpem.org/?id=93
+
+Pasaribu, D. H. (2020). *Natural resource prices and welfare: Evidence from Indonesia's coal and palm oil boom* (Working Papers in Trade and Development No. 2020/16). Arndt-Corden Department of Economics, Australian National University. https://ideas.repec.org/p/pas/papers/2020-16.html
+
+World Bank. (n.d.). *Indonesia Database for Policy and Economic Research (INDO-DAPOER)* [Data set]. Retrieved December 26, 2026, from https://databank.worldbank.org/source/indonesia-database-for-policy-and-economic-research
 
 ## License
 

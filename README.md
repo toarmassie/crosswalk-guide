@@ -59,9 +59,9 @@ BPS codes are nested: the first 2, 4, and 7 digits of a village code give its pr
 **District-level GRDP on constant boundaries**
 
 - [Subnational GDP for Indonesia, 1996–2025](https://purr.purdue.edu/publications/5221/1), on 2000 boundaries.
-  Johan, N.; Hillberry, R. H. (2026). Subnational GDP for Indonesia: A District-Level Panel, 1996–2025. Purdue University Research Repository. [doi:10.4231/FWEQ-VE94](https://doi.org/10.4231/FWEQ-VE94)
+  Johan, N., & Hillberry, R. H. (2026). *Subnational GDP for Indonesia: A district-level panel, 1996–2025* (Version 1.0) [Data set]. Purdue University Research Repository. https://doi.org/10.4231/FWEQ-VE94
 - [Indonesian District GDP, 1993–2013](https://traviss-cassidy.com/data.html), on 1993 boundaries.
-  Brehm, Margaret E., Paul A. Brehm, Alecia Cassidy, and Traviss Cassidy. 2026. "Resource Booms, Revenue Sharing, and Growth." *Journal of Development Economics*, 182: 103811.
+  Brehm, M. E., Brehm, P. A., Cassidy, A., & Cassidy, T. (2026). Resource booms, revenue sharing, and growth. *Journal of Development Economics*, *182*, Article 103811. https://doi.org/10.1016/j.jdeveco.2026.103811
 
 **Other district-level data**
 

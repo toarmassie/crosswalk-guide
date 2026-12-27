@@ -224,6 +224,12 @@ This gives 227 households with electricity and $316 - 227 = 89$ without.
 Under Options 1 and 2, electrification in A1 appears to rise from 0.667 to
 0.833. Once both years cover the same area, it rises only to 0.718.
 
+Pasaribu (2020) is one example of this approach. The study covers Indonesian
+districts from 2007 to 2013 and merges those that split after 2007 back into
+their 2007 boundaries (p.~17). Poverty rates are recalculated in the same way as
+above: the number of poor people in the split districts is added up and divided
+by their total population (p.~37).
+
 \subsection{Option 4: Leave the data as they are and add a dummy}
 \label{sec:option4}
 
@@ -333,59 +339,89 @@ across waves of the village census (PODES) from 1993 to 2025 and come with Stata
 do-files. The Dropbox folder linked on that page, under ``Merging Earlier PODES
 Waves'', also contains district-level crosswalks, including a concordance with
 the area codes used in the World Bank's INDO-DAPOER database
-(Section~\ref{sec:otherdata}). If you use these files, please cite the papers
-listed on the page.
+(Section~\ref{sec:otherdata}). Users are asked to cite Cassidy et al. (2026) for
+the main PODES files (2005--2025) and Cassidy (2025) for the Dropbox folder.
 
 \subsection{Area codes}
 
 Statistics Indonesia (BPS) and the Ministry of Home Affairs (Kemendagri) use
 different area codes, so merging data from the two sources requires a bridge
-between them. BPS provides a search tool for this, by period, at
-\url{https://sig.bps.go.id/kode-relasi}.
+between them. BPS provides a search tool for this, by period (Badan Pusat
+Statistik [BPS], n.d.).
 
 I have compiled the 2024 BPS area codes from this site into CSV files, from
 provinces down to villages. They are in the \texttt{data} folder of the
-repository for this guide, \url{https://github.com/toarmassie/crosswalk-guide}. The files include Kemendagri codes for
-provinces only; for lower levels, please use the BPS site.
+repository for this guide, \url{https://github.com/toarmassie/crosswalk-guide}.
+The files include Kemendagri codes for provinces only; for lower levels, please
+use the BPS site.
 
 \subsection{District-level GRDP}
 
 Both datasets below already use constant district boundaries, as in Option 3.
 
 \begin{itemize}[itemsep=0.6em]
-  \item \textbf{Subnational GDP for Indonesia, 1996--2025.} Nominal, real, and
-    per-capita GRDP, harmonized to 2000 district boundaries (2024--2025 are
-    provisional). The unharmonized data and the crosswalks are included.
-    Available at \url{https://purr.purdue.edu/publications/5221/1}.
+  \item \textbf{Subnational GDP for Indonesia, 1996--2025} (Johan \& Hillberry,
+    2026). Nominal, real, and per-capita GRDP, harmonized to 2000 district
+    boundaries (2024--2025 are provisional). The unharmonized data and the
+    crosswalks are included.
 
-    Johan, N.; Hillberry, R. H. (2026). Subnational GDP for Indonesia: A
-    District-Level Panel, 1996--2025. Purdue University Research Repository.
-    \href{https://doi.org/10.4231/FWEQ-VE94}{doi:10.4231/FWEQ-VE94}
-
-  \item \textbf{Indonesian District GDP, 1993--2013.} Nominal and real GRDP, in
-    total and excluding oil and gas, aggregated to 1993 district borders.
-    Available at \url{https://traviss-cassidy.com/data.html}. Users are asked to
-    cite:
-
-    Brehm, Margaret E., Paul A. Brehm, Alecia Cassidy, and Traviss Cassidy.
-    2026. ``Resource Booms, Revenue Sharing, and Growth.'' \textit{Journal of
-    Development Economics}, 182: 103811.
+  \item \textbf{Indonesian District GDP, 1993--2013} (Brehm et al., 2026).
+    Nominal and real GRDP, in total and excluding oil and gas, aggregated to 1993
+    district borders. Available at \url{https://traviss-cassidy.com/data.html}.
 \end{itemize}
 
 \subsection{Other district-level data}
 \label{sec:otherdata}
 
 \begin{itemize}[itemsep=0.6em]
-  \item \textbf{BEST (Business Economic Sustainability Tracker), LPEM FEB UI.}
-    Indicators for Indonesian regions, including data processed with a crosswalk
-    to account for changes in province and district boundaries. Available at
-    \url{http://best.lpem.org/?id=93}.
+  \item \textbf{Business Economic Sustainability Tracker (BEST)} (LPEM FEB UI,
+    n.d.). Indicators for Indonesian regions, including data processed with a
+    crosswalk to account for changes in province and district boundaries.
 
-  \item \textbf{INDO-DAPOER (Indonesia Database for Policy and Economic
-    Research), World Bank.} Economic, fiscal, social, demographic, and
+  \item \textbf{Indonesia Database for Policy and Economic Research
+    (INDO-DAPOER)} (World Bank, n.d.). Economic, fiscal, social, demographic, and
     infrastructure indicators for provinces and districts. The data end in 2020,
-    and the database no longer appears to be updated. Available at
-    \url{https://databank.worldbank.org/source/indonesia-database-for-policy-and-economic-research}.
+    and the database no longer appears to be updated.
 \end{itemize}
+
+\section*{References}
+
+% APA style, 7th edition
+\begin{list}{}{\setlength{\leftmargin}{1.27cm}\setlength{\itemindent}{-1.27cm}%
+  \setlength{\itemsep}{0.5em}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}}
+  \raggedright\small\urlstyle{same}
+  \item Badan Pusat Statistik. (n.d.). \textit{Kode relasi} [Code relations]. WebGIS
+    BPS. Retrieved December 26, 2026, from \url{https://sig.bps.go.id/kode-relasi}
+
+  \item Brehm, M. E., Brehm, P. A., Cassidy, A., \& Cassidy, T. (2026). Resource
+    booms, revenue sharing, and growth. \textit{Journal of Development Economics},
+    \textit{182}, Article 103811.
+    \url{https://doi.org/10.1016/j.jdeveco.2026.103811}
+
+  \item Cassidy, T. (2025). Revenue persistence and public service delivery.
+    \textit{The Economic Journal}, \textit{135}(670), 2017--2053.
+    \url{https://doi.org/10.1093/ej/ueaf022}
+
+  \item Cassidy, T., Merdikawati, N., \& Velayudhan, T. (2026).
+    \textit{Decentralization and development: Evidence from Indonesia's Village
+    Law} [Working paper].
+
+  \item Johan, N., \& Hillberry, R. H. (2026). \textit{Subnational GDP for
+    Indonesia: A district-level panel, 1996--2025} (Version 1.0) [Data set]. Purdue
+    University Research Repository. \url{https://doi.org/10.4231/FWEQ-VE94}
+
+  \item LPEM FEB UI. (n.d.). \textit{Business Economic Sustainability Tracker
+    (BEST)} [Data set]. Retrieved December 26, 2026, from
+    \url{http://best.lpem.org/?id=93}
+
+  \item Pasaribu, D. H. (2020). \textit{Natural resource prices and welfare:
+    Evidence from Indonesia's coal and palm oil boom} (Working Papers in Trade and
+    Development No. 2020/16). Arndt-Corden Department of Economics, Australian
+    National University. \url{https://ideas.repec.org/p/pas/papers/2020-16.html}
+
+  \item World Bank. (n.d.). \textit{Indonesia Database for Policy and Economic
+    Research (INDO-DAPOER)} [Data set]. Retrieved December 26, 2026, from
+    \url{https://databank.worldbank.org/source/indonesia-database-for-policy-and-economic-research}
+\end{list}
 
 \end{document}
