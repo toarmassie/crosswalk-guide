@@ -4,7 +4,7 @@ A short guide to handling administrative units that change over time in panel da
 
 I wrote this because I had a hard time finding a guide on handling crosswalks. The content comes from discussions with several people, and I hope it is a useful starting point for others facing the same problem.
 
-**Read the guide:** [PDF](guide/crosswalk_explanation_toar.pdf) | [LaTeX source](guide/crosswalk_explanation_toar.tex)
+**Read the guide:** [Online](guide/README.md) | [PDF](guide/crosswalk_explanation_toar.pdf) | [LaTeX source](guide/crosswalk_explanation_toar.tex)
 
 ## The four options
 
