@@ -14,9 +14,9 @@ Ariel Toar Willem Massie, 26 December 2026
 
 ## 1. Introduction
 
-Crosswalks are tables that link administrative units whose boundaries change over time. Finding one was easy, thanks to the Indonesian crosswalks shared by Traviss Cassidy (see [Crosswalks](#crosswalks)). The hard part was finding a guide on what to do with a crosswalk and how to handle it in a study, so I wrote this note. I gathered what is here from discussions with several people, and I hope it gives others facing the same problem a useful starting point.
+I wrote this guide because I had a hard time finding resources on what to do with a crosswalk, a table that links administrative units whose boundaries change over time, and how to handle it in a study. Finding the crosswalk itself was easy, thanks to the Indonesian crosswalks shared by Traviss Cassidy (see [Crosswalks](#crosswalks)). I gathered what is here from discussions with several people, and I hope it gives others facing the same problem a useful starting point.
 
-The note uses a small example of a district split to walk through four ways of handling the data, then compares their advantages and disadvantages. The same options apply to other cases where the units in a panel change over time.
+The guide uses a small example of a district split to walk through four ways of handling the data, then compares their advantages and disadvantages. The same options apply to other cases where the units in a panel change over time.
 
 ## 2. The problem
 
@@ -31,7 +31,7 @@ Suppose we want to collect electrification rates for Indonesian districts (*kabu
 | | A3 |
 | B1 | B1 |
 
-A1 has the same name in both years, but it covers a different area. There are at least four ways to handle this in a study. All numbers in this note are made up for illustration. The electrification rate is
+A1 has the same name in both years, but it covers a different area. There are at least four ways to handle this in a study. All numbers in this guide are made up for illustration. The electrification rate is
 
 ```
 elec_rate = hh_elec / (hh_elec + hh_noelec)
