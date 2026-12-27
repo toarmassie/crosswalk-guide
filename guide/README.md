@@ -20,16 +20,11 @@ The guide uses a small example of a district split to walk through four ways of 
 
 ## 2. The problem
 
-Suppose we want to collect electrification rates for Indonesian districts (*kabupaten/kota*) in 2010 and 2020. Between those two years, district A1 was split into A1, A2, and A3, a process known in Indonesia as *pemekaran*. District B1 did not change.
+Suppose we want to collect electrification rates for Indonesian districts (*kabupaten/kota*) in 2010 and 2020. Between those two years, district A1 was split into A1, A2, and A3, a process known in Indonesia as *pemekaran*. District B1 did not change (Figure 1).
 
-**Table 1: Districts before and after the split**
+![Two maps. In 2010, district A1 is one large area next to B1. In 2020, the same area is divided into A1, A2, and A3, while B1 is unchanged.](district_split.png)
 
-| 2010 | 2020 |
-|:---:|:---:|
-| A1 | A1 |
-| | A2 |
-| | A3 |
-| B1 | B1 |
+**Figure 1: Districts before and after the split.** The thick blue outline is the 2010 boundary of A1.
 
 A1 has the same name in both years, but it covers a different area. There are at least four ways to handle this in a study. All numbers in this guide are made up for illustration. The electrification rate is
 
@@ -45,7 +40,7 @@ where `hh_elec` is the number of households with electricity and `hh_noelec` is 
 
 We use the data unchanged. A2 and A3 first appear in 2020.
 
-**Table 2: Data under Option 1**
+**Table 1: Data under Option 1**
 
 | `district` | `year` | `elec_rate` | `hh_elec` | `hh_noelec` |
 |:---|:---:|---:|---:|---:|
@@ -60,7 +55,7 @@ We use the data unchanged. A2 and A3 first appear in 2020.
 
 We drop any district that is missing in at least one year, so A2 and A3 leave the sample. In long format, the data look like this.
 
-**Table 3: Data under Option 2**
+**Table 2: Data under Option 2**
 
 | `district` | `year` | `elec_rate` | `hh_elec` | `hh_noelec` |
 |:---|:---:|---:|---:|---:|
@@ -73,7 +68,7 @@ We drop any district that is missing in at least one year, so A2 and A3 leave th
 
 We assign each 2020 district to the 2010 district it came from, then recalculate the electrification rate. This requires a crosswalk that maps the 2020 districts to the 2010 districts.
 
-**Table 4: Crosswalk from 2020 districts to 2010 districts**
+**Table 3: Crosswalk from 2020 districts to 2010 districts**
 
 | `district_2020` | `district_2010` |
 |:---:|:---:|
@@ -90,7 +85,7 @@ A2 and A3 become part of A1 again. We add up the households in all three distric
 
 This gives 227 households with electricity and 316 − 227 = 89 without.
 
-**Table 5: Data under Option 3 (combined row in bold)**
+**Table 4: Data under Option 3 (combined row in bold)**
 
 | `district` | `year` | `elec_rate` | `hh_elec` | `hh_noelec` |
 |:---|:---:|---:|---:|---:|
@@ -105,7 +100,7 @@ Under Options 1 and 2, electrification in A1 appears to rise from 0.667 to 0.833
 
 The data are the same as in Option 1, with an extra dummy variable, `post_split`, included as a control. It switches from 0 to 1 once a district has been split.
 
-**Table 6: Data under Option 4 (row with `post_split` = 1 in bold)**
+**Table 5: Data under Option 4 (row with `post_split` = 1 in bold)**
 
 | `district` | `year` | `elec_rate` | `hh_elec` | `hh_noelec` | `post_split` |
 |:---|:---:|---:|---:|---:|:---:|
@@ -120,7 +115,7 @@ Note that `post_split` = 1 marks the **original district that was split, not the
 
 ## 4. Comparing the options
 
-**Table 7: Advantages and disadvantages of each option**
+**Table 6: Advantages and disadvantages of each option**
 
 | Option | Advantages | Disadvantages |
 |:---|:---|:---|

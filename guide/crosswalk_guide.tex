@@ -9,6 +9,7 @@
 \usepackage{amsmath}
 \usepackage{array,booktabs,tabularx}
 \usepackage[table]{xcolor}
+\usepackage{tikz}
 \usepackage{enumitem}
 \usepackage{caption}
 \usepackage{float}
@@ -61,24 +62,52 @@ options apply to other cases where the units in a panel change over time.
 Suppose we want to collect electrification rates for Indonesian districts
 (\textit{kabupaten/kota}) in 2010 and 2020. Between those two years, district A1
 was split into A1, A2, and A3, a process known in Indonesia as
-\textit{pemekaran}. District B1 did not change.
+\textit{pemekaran}. District B1 did not change
+(Figure~\ref{fig:split}).
 
-\begin{table}[H]
+\begin{figure}[H]
   \centering
-  \caption{Districts before and after the split}
-  \label{tab:split}
-  \begin{tabular}{cc}
-    \toprule
-    \textbf{2010} & \textbf{2020} \\
-    \midrule
-    A1 & A1 \\
-       & A2 \\
-       & A3 \\
-    \addlinespace
-    B1 & B1 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+  \begin{tikzpicture}[
+      line join=round,
+      border/.style={draw=black!65, line width=0.6pt},
+      oldborder/.style={draw=accent, line width=1.8pt},
+      name/.style={font=\bfseries},
+      year/.style={font=\large\bfseries}]
+    % 2010: A1 is one district
+    \begin{scope}
+      \filldraw[border, fill=black!8]
+        (3.0,3.0) -- (4.3,3.2) -- (5.1,2.1) -- (4.7,0.7) -- (2.9,0.6) -- (3.3,1.9) -- cycle;
+      \filldraw[oldborder, fill=accent!35]
+        (0,0.3) -- (0.3,2.6) -- (1.6,3.3) -- (3.0,3.0) -- (3.3,1.9) -- (2.9,0.6) -- (1.5,0) -- cycle;
+      \node[name] at (1.65,1.65) {A1};
+      \node[name] at (4.1,1.9) {B1};
+      \node[year] at (2.5,3.95) {2010};
+    \end{scope}
+    % The split
+    \draw[->, line width=1.2pt, black!65] (5.65,1.7) -- node[above, font=\small, black] {A1 is split} (7.75,1.7);
+    % 2020: the same area is now A1, A2, and A3
+    \begin{scope}[xshift=8.3cm]
+      \filldraw[border, fill=black!8]
+        (3.0,3.0) -- (4.3,3.2) -- (5.1,2.1) -- (4.7,0.7) -- (2.9,0.6) -- (3.3,1.9) -- cycle;
+      \filldraw[border, fill=accent!35]
+        (0.15,1.45) -- (0.3,2.6) -- (1.6,3.3) -- (2.3,3.15) -- (1.95,2.4) -- (1.7,1.6) -- (0.9,1.35) -- cycle;
+      \filldraw[border, fill=accent!20]
+        (2.3,3.15) -- (3.0,3.0) -- (3.3,1.9) -- (2.9,0.6) -- (2.2,0.3) -- (2.05,1.0) -- (1.7,1.6) -- (1.95,2.4) -- cycle;
+      \filldraw[border, fill=accent!8]
+        (0.15,1.45) -- (0.9,1.35) -- (1.7,1.6) -- (2.05,1.0) -- (2.2,0.3) -- (1.5,0) -- (0,0.3) -- cycle;
+      \draw[oldborder]
+        (0,0.3) -- (0.3,2.6) -- (1.6,3.3) -- (3.0,3.0) -- (3.3,1.9) -- (2.9,0.6) -- (1.5,0) -- cycle;
+      \node[name] at (1.1,2.2) {A1};
+      \node[name] at (2.6,1.75) {A2};
+      \node[name] at (1.1,0.75) {A3};
+      \node[name] at (4.1,1.9) {B1};
+      \node[year] at (2.5,3.95) {2020};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Districts before and after the split. The thick blue outline is the
+    2010 boundary of A1.}
+  \label{fig:split}
+\end{figure}
 
 A1 has the same name in both years, but it covers a different area. There are at
 least four ways to handle this in a study. All numbers in this guide are made up
