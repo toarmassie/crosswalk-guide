@@ -97,7 +97,7 @@ This gives 227 households with electricity and 316 − 227 = 89 without.
 
 Under Options 1 and 2, electrification in A1 appears to rise from 0.667 to 0.833. Once both years cover the same area, it rises only to 0.718.
 
-**Papers that use this approach:** Brehm et al. (2026) and Pasaribu (2020).
+**Papers that use this approach:** Brehm et al. (2026), Cassidy and Velayudhan (2026), and Pasaribu (2020).
 
 ### Option 4: Leave the data as they are and add a dummy
 
@@ -116,7 +116,9 @@ The data are the same as in Option 1, with an extra dummy variable, `post_split`
 
 Note that `post_split` = 1 marks the **original district that was split, not the new districts created by the split**. A1 therefore gets 0 in 2010 and 1 in 2020, while A2 and A3 get 0. The timing matters: a dummy equal to 1 for A1 in both years would not capture the change caused by the split, and district fixed effects would absorb it entirely.
 
-**Papers that use this approach:** Cassidy (2025), with separate dummies for parent and child districts.
+If districts split in different years and the effects differ, a single dummy with fixed effects can give misleading estimates (Cassidy & Velayudhan, 2026).
+
+**Papers that use this approach:** Cassidy (2025), with current and lagged dummies for parent and child districts.
 
 ## 4. Comparing the options
 
@@ -162,6 +164,8 @@ Brehm, M. E., Brehm, P. A., Cassidy, A., & Cassidy, T. (2026). Resource booms, r
 Cassidy, T. (2025). Revenue persistence and public service delivery. *The Economic Journal*, *135*(670), 2017–2053. https://doi.org/10.1093/ej/ueaf022
 
 Cassidy, T., Merdikawati, N., & Velayudhan, T. (2026). *Decentralization and development: Evidence from Indonesia's Village Law* [Working paper].
+
+Cassidy, T., & Velayudhan, T. (2026). Government fragmentation and economic growth. *Review of Economics and Statistics*, *108*(2), 372–389. https://doi.org/10.1162/rest_a_01493
 
 Johan, N., & Hillberry, R. H. (2026). *Subnational GDP for Indonesia: A district-level panel, 1996–2025* (Version 1.0) [Data set]. Purdue University Research Repository. https://doi.org/10.4231/FWEQ-VE94
 
